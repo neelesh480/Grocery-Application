@@ -1,43 +1,339 @@
-![grocery_mockup](https://github.com/ahmod001/grocery/assets/121039395/f8ff25cb-4710-49f3-9ce8-712ec325200e)
+# 🛒 Grocery E-Commerce Application
 
-# Grocery -Landing page application
+A full-stack online grocery store built with React (Frontend) and Spring Boot (Backend) with H2 database.
 
-Welcome to the Grocery Application! This is a user-friendly and easy-to-use landing page built with React, Material UI, and Tailwind CSS.
+## 📋 Table of Contents
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Prerequisites](#prerequisites)
+- [Installation & Setup](#installation--setup)
+- [Running the Application](#running-the-application)
+- [API Documentation](#api-documentation)
+- [Default Credentials](#default-credentials)
+- [Project Structure](#project-structure)
 
-## Features
+## ✨ Features
 
-- User authentication: Log in to the application with ease.
-- Mobile-friendly and responsive design: Optimized for all devices, including mobile, tablet, laptop, and desktop.
-- Simple and minimalistic interface: Offers a seamless and intuitive user experience.
-- Product Categories: Find and purchase various grocery items organized in different categories.
-- Shopping Cart: Edit, increase or reduce quantities, and delete items in your shopping cart.
-- Place Orders: Easily place orders for your selected grocery items.
+### Customer Features
+- ✅ User Registration & Authentication (JWT based)
+- ✅ Browse Products by Categories
+- ✅ Add/Remove Items from Cart
+- ✅ Select Delivery Time Slots
+- ✅ Multiple Payment Methods (Credit Card, Debit Card, UPI, Net Banking, COD)
+- ✅ Order Tracking
+- ✅ Real-time Stock Management
 
-## Getting Started
+### Admin Features
+- ✅ Product Management
+- ✅ Category Management
+- ✅ Order Management
+- ✅ Delivery Slot Configuration
 
-To get started with the Grocery Application, follow these steps:
+## 🛠 Tech Stack
 
-1. Clone the repository: https://github.com/ahmod001/grocery.git
-2. Install dependencies: `npm install`
-3. Start the application: `npm start`
-4. Access the application in your browser: `http://localhost:3000`
+### Frontend
+- **React 18** - UI Framework
+- **Vite** - Build Tool
+- **Material-UI (MUI)** - UI Components
+- **Tailwind CSS** - Styling
+- **React Router** - Navigation
+- **Axios** - HTTP Client
+- **React Hook Form** - Form Management
 
-## Technologies Used
+### Backend
+- **Spring Boot 3.1.5** - Framework
+- **Spring Security** - Authentication & Authorization
+- **Spring Data JPA** - ORM
+- **H2 Database** - In-Memory Database
+- **JWT** - Token-based Authentication
+- **Lombok** - Code Generator
+- **Maven** - Build Tool
 
-- React
-- Material UI
-- Tailwind CSS
-- JSON and asynchronous JSON data
-- APIs for retrieving data
+## 📦 Prerequisites
 
-## License
+### Backend
+- Java 17 or higher
+- Maven 3.6+
 
-This project is licensed under the [MIT License](LICENSE).
+### Frontend
+- Node.js 16+ and npm/yarn
 
-## Acknowledgements
+## 🚀 Installation & Setup
 
-Special thanks to the UI designer, [DesignAxen](https://www.behance.net/DesignAxen?fbclid=IwAR3qIu-zVNheaFgqoT686xVv2cQbZijEYDb8wTBKSbaeSISL07UIWI3SR9U), for his invaluable contributions to the visual aesthetics of the Grocery App.
+### 1. Clone the Repository
+```bash
+git clone https://github.com/yourusername/grocery-store.git
+cd grocery-store
+```
 
+### 2. Backend Setup
 
+```bash
+# Navigate to backend directory
+cd backend
 
-##### ©2023 Developed by Ahmod Hasan
+# Install dependencies and build
+mvn clean install
+
+# Run the application
+mvn spring-boot:run
+```
+
+The backend server will start on **http://localhost:8080**
+
+### 3. Frontend Setup
+
+```bash
+# Navigate to frontend directory (root of project)
+cd ..
+
+# Install dependencies
+npm install
+
+# Create .env file
+echo "VITE_API_BASE_URL=http://localhost:8080/api" > .env
+
+# Run development server
+npm run dev
+```
+
+The frontend will start on **http://localhost:5173**
+
+## 🎮 Running the Application
+
+### Start Backend
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+### Start Frontend
+```bash
+npm run dev
+```
+
+### Access H2 Database Console
+- URL: http://localhost:8080/h2-console
+- JDBC URL: `jdbc:h2:mem:grocerydb`
+- Username: `admin`
+- Password: `admin123`
+
+## 📱 Default Credentials
+
+### Test User
+```
+Email: user@gmail.com
+Password: User1234
+```
+
+### Admin User
+```
+Email: admin@grocery.com
+Password: Admin@123
+```
+
+## 📚 API Documentation
+
+### Authentication Endpoints
+```
+POST /api/auth/signup     - Register new user
+POST /api/auth/login      - Login user
+```
+
+**Signup Request:**
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "Password123",
+  "phoneNumber": "1234567890",
+  "address": "123 Main St"
+}
+```
+
+**Login Request:**
+```json
+{
+  "email": "user@gmail.com",
+  "password": "User1234"
+}
+```
+
+### Product Endpoints
+```
+GET /api/products                    - Get all products
+GET /api/products/{id}               - Get product by ID
+GET /api/products/category/{id}      - Get products by category
+```
+
+### Category Endpoints
+```
+GET /api/categories                  - Get all categories
+GET /api/categories/{id}             - Get category by ID
+```
+
+### Order Endpoints (Requires Authentication)
+```
+POST /api/orders                     - Create new order
+GET  /api/orders                     - Get user orders
+GET  /api/orders/{id}                - Get order by ID
+POST /api/orders/{id}/payment        - Process payment
+```
+
+**Create Order Request:**
+```json
+{
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2
+    }
+  ],
+  "deliverySlotId": 1,
+  "deliveryAddress": "123 Main Street, New York",
+  "phoneNumber": "1234567890",
+  "paymentMethod": "CREDIT_CARD"
+}
+```
+
+### Delivery Slot Endpoints
+```
+GET /api/delivery-slots              - Get available delivery slots
+GET /api/delivery-slots/{id}         - Get slot by ID
+```
+
+## 📁 Project Structure
+
+```
+grocery-store/
+├── backend/                         # Spring Boot Backend
+│   ├── src/main/java/com/grocery/
+│   │   ├── entity/                  # JPA Entities
+│   │   ├── repository/              # Data Repositories
+│   │   ├── service/                 # Business Logic
+│   │   ├── controller/              # REST Controllers
+│   │   ├── dto/                     # Data Transfer Objects
+│   │   ├── security/                # Security Configuration
+│   │   └── config/                  # Application Configuration
+│   └── pom.xml                      # Maven Dependencies
+│
+├── src/                             # React Frontend
+│   ├── Components/                  # React Components
+│   │   ├── Authantication/
+│   │   ├── Cart/
+│   │   ├── Products/
+│   │   ├── Home/
+│   │   └── ...
+│   ├── services/                    # API Service Layer
+│   │   └── api.js                   # Axios Configuration
+│   ├── utils/                       # Utility Functions
+│   └── App.jsx                      # Main App Component
+│
+├── .env                             # Environment Variables
+├── package.json                     # NPM Dependencies
+└── README.md                        # Project Documentation
+```
+
+## 🔐 Security
+
+- **JWT Authentication**: Secure token-based authentication
+- **Password Encryption**: BCrypt password hashing
+- **CORS**: Configured for localhost development
+- **Protected Routes**: Cart and order endpoints require authentication
+
+## 🎨 Key Features Implementation
+
+### 1. User Flow
+1. User browses products
+2. Adds items to cart
+3. Proceeds to checkout
+4. Fills delivery details
+5. Selects delivery time slot
+6. Chooses payment method
+7. Completes order
+
+### 2. Stock Management
+- Real-time stock tracking
+- Automatic stock deduction on order
+- Out-of-stock prevention
+
+### 3. Delivery Slots
+- 7 days advance booking
+- 3 time slots per day:
+  - Morning (8 AM - 12 PM)
+  - Afternoon (12 PM - 4 PM)
+  - Evening (4 PM - 8 PM)
+- 50 orders per slot capacity
+
+### 4. Payment Methods
+- Credit Card
+- Debit Card
+- UPI
+- Net Banking
+- Cash on Delivery
+
+## 🐛 Troubleshooting
+
+### Backend Issues
+```bash
+# Clear Maven cache
+mvn clean
+
+# Rebuild
+mvn clean install -U
+```
+
+### Frontend Issues
+```bash
+# Clear node modules
+rm -rf node_modules package-lock.json
+
+# Reinstall
+npm install
+
+# Clear Vite cache
+npm run dev -- --force
+```
+
+### CORS Issues
+Make sure both frontend and backend are running on correct ports:
+- Backend: `http://localhost:8080`
+- Frontend: `http://localhost:5173`
+
+## 📝 Development Notes
+
+### Adding New Products
+Use H2 Console or update `DataInitializer.java`
+
+### Environment Variables
+Create `.env` file in root directory:
+```env
+VITE_API_BASE_URL=http://localhost:8080/api
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 👨‍💻 Author
+
+Developed by [Your Name]
+
+## 🙏 Acknowledgments
+
+- React Team
+- Spring Boot Team
+- Material-UI Team
+- All open-source contributors
+
+---
+
+**Happy Coding! 🚀**
