@@ -23,6 +23,7 @@ public class OrderService {
     private final ProductRepository productRepository;
     private final DeliverySlotRepository deliverySlotRepository;
     private final DeliverySlotService deliverySlotService;
+    private final DeliveryGuyRepository deliveryGuyRepository;
     
     @Transactional
     public OrderResponse createOrder(OrderRequest request) {
@@ -120,6 +121,10 @@ public class OrderService {
         order.setPaymentStatus(Order.PaymentStatus.COMPLETED);
         order.setPaymentTransactionId(transactionId);
         order.setStatus(Order.OrderStatus.CONFIRMED);
+
+        // Assign a random delivery guy
+        DeliveryGuy deliveryGuy = deliveryGuyRepository.findRandomDeliveryGuy();
+        order.setDeliveryGuy(deliveryGuy);
         
         Order savedOrder = orderRepository.save(order);
         return mapToOrderResponse(savedOrder);
@@ -149,10 +154,23 @@ public class OrderService {
             slotResponse.setEndTime(order.getDeliverySlot().getEndTime());
             response.setDeliverySlot(slotResponse);
         }
+
+        if (order.getDeliveryGuy() != null) {
+            DeliveryGuy guy = order.getDeliveryGuy();
+            DeliveryGuyResponse guyResponse = new DeliveryGuyResponse(
+                guy.getId(),
+                guy.getName(),
+                guy.getPhoneNumber(),
+                guy.getRating(),
+                guy.getProfileImageUrl()
+            );
+            response.setDeliveryGuy(guyResponse);
+        }
         
         List<OrderItemResponse> items = order.getOrderItems().stream()
                 .map(item -> new OrderItemResponse(
                         item.getId(),
+                        item.getProduct().getId(),
                         item.getProduct().getName(),
                         item.getQuantity(),
                         item.getPrice(),
@@ -164,4 +182,3 @@ public class OrderService {
         return response;
     }
 }
-

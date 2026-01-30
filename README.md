@@ -337,3 +337,47 @@ Developed by [Your Name]
 ---
 
 **Happy Coding! 🚀**
+
+## 🧰 Scripts (Windows)
+
+Helpful helper scripts are provided under the `scripts/` folder to build and run the project on Windows (PowerShell and .bat).
+
+PowerShell examples (from repository root):
+
+- Install frontend deps:
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-frontend.ps1
+
+- Start frontend dev server:
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start-frontend-dev.ps1
+
+- Build backend (Maven):
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-backend.ps1
+
+- Full build (backend then frontend build):
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1
+
+Batch examples (Command Prompt):
+
+- Install frontend deps:
+  scripts\install-frontend.bat
+
+- Start frontend dev server:
+  scripts\start-frontend-dev.bat
+
+- Build backend:
+  scripts\build-backend.bat [skip-tests]
+
+- Full build:
+  scripts\build-all.bat [skip-tests]
+
+Verification checks:
+
+- Backend build success: check for `backend\target\grocery-store-1.0.0.jar` or look for `BUILD SUCCESS` in the Maven output.
+- Frontend dev: visit http://localhost:5173 after starting `npm run dev`.
+- Frontend build: check for `dist/` folder after `npm run build`.
+
+Troubleshooting quick tips:
+
+- If `mvn` or `npm` are not found, install Maven (https://maven.apache.org/) or Node.js (https://nodejs.org/) and ensure the binaries are on your PATH.
+- For reproducible frontend installs in CI, prefer `npm ci` (available in the PowerShell script when `package-lock.json` exists).
+- To force Vite to re-bundle, start the dev server with `npm run dev -- --force`.

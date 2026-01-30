@@ -45,4 +45,3 @@ public class DeliverySlot {
         return currentOrders < maxOrders && isAvailable;
     }
 }
-

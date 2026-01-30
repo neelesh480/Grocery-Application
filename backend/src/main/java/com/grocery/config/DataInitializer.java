@@ -20,13 +20,15 @@ public class DataInitializer implements CommandLineRunner {
     private final DeliverySlotRepository deliverySlotRepository;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    
+    private final DeliveryGuyRepository deliveryGuyRepository;
+
     @Override
     public void run(String... args) throws Exception {
         initializeCategories();
         initializeProducts();
         initializeDeliverySlots();
         initializeAdminUser();
+        initializeDeliveryGuys();
     }
     
     private void initializeCategories() {
@@ -134,8 +136,8 @@ public class DataInitializer implements CommandLineRunner {
             // Afternoon slot: 12:00 PM - 4:00 PM
             createDeliverySlot(deliveryDate, LocalTime.of(12, 0), LocalTime.of(16, 0));
             
-            // Evening slot: 4:00 PM - 8:00 PM
-            createDeliverySlot(deliveryDate, LocalTime.of(16, 0), LocalTime.of(20, 0));
+            // Evening slot: 4:00 PM - 10:00 PM
+            createDeliverySlot(deliveryDate, LocalTime.of(16, 0), LocalTime.of(22, 0));
         }
     }
     
@@ -173,5 +175,21 @@ public class DataInitializer implements CommandLineRunner {
         testUser.setIsActive(true);
         userRepository.save(testUser);
     }
-}
 
+    private void initializeDeliveryGuys() {
+        if (deliveryGuyRepository.count() > 0) return;
+
+        createDeliveryGuy("John Doe", "111-222-3333", 4.8, "https://i.pravatar.cc/150?img=1");
+        createDeliveryGuy("Jane Smith", "444-555-6666", 4.9, "https://i.pravatar.cc/150?img=2");
+        createDeliveryGuy("Mike Johnson", "777-888-9999", 4.7, "https://i.pravatar.cc/150?img=3");
+    }
+
+    private void createDeliveryGuy(String name, String phone, double rating, String imageUrl) {
+        DeliveryGuy guy = new DeliveryGuy();
+        guy.setName(name);
+        guy.setPhoneNumber(phone);
+        guy.setRating(rating);
+        guy.setProfileImageUrl(imageUrl);
+        deliveryGuyRepository.save(guy);
+    }
+}

@@ -1,0 +1,6 @@
+﻿
+LocalAddress LocalPort  State OwningProcess
+------------ ---------  ----- -------------
+::                8080 Listen         15200
+
+

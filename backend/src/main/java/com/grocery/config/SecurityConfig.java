@@ -63,11 +63,11 @@ public class SecurityConfig {
                                 new AntPathRequestMatcher("/api/auth/**"),
                                 new AntPathRequestMatcher("/h2-console/**"),
                                 new AntPathRequestMatcher("/api/products/**"),
-                                new AntPathRequestMatcher("/api/categories/**")
+                                new AntPathRequestMatcher("/api/categories/**"),
+                                new AntPathRequestMatcher("/api/delivery-slots/**") // Allow public access
                         ).permitAll()
                         .requestMatchers(
-                                new AntPathRequestMatcher("/api/orders/**"),
-                                new AntPathRequestMatcher("/api/delivery-slots/**")
+                                new AntPathRequestMatcher("/api/orders/**")
                         ).authenticated()
                         .anyRequest().authenticated()
                 )
@@ -93,4 +93,3 @@ public class SecurityConfig {
         return source;
     }
 }
-

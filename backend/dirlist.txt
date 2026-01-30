@@ -1,0 +1,16 @@
+﻿
+
+    Directory: E:\Software\Jars\Kafka\Grocery-Application\backend
+
+
+Mode                 LastWriteTime         Length Name                                                                                                                            
+----                 -------------         ------ ----                                                                                                                            
+d-----        29-01-2026     16:50                src                                                                                                                             
+d-----        29-01-2026     17:12                target                                                                                                                          
+-a----        29-01-2026     17:11           2283 build.ps1                                                                                                                       
+-a----        29-01-2026     20:05              0 dirlist.txt                                                                                                                     
+-a----        29-01-2026     20:04            660 java_processes.txt                                                                                                              
+-a----        29-01-2026     16:50           3571 pom.xml                                                                                                                         
+-a----        29-01-2026     16:50           2130 README.md                                                                                                                       
+
+

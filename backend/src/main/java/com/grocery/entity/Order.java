@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -31,9 +33,13 @@ public class Order {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private User user;
     
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<OrderItem> orderItems = new ArrayList<>();
     
     @NotNull(message = "Total amount is required")
@@ -46,7 +52,15 @@ public class Order {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "delivery_slot_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private DeliverySlot deliverySlot;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "delivery_guy_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private DeliveryGuy deliveryGuy;
     
     @Column(name = "delivery_address", nullable = false)
     private String deliveryAddress;
@@ -85,4 +99,3 @@ public class Order {
         PENDING, COMPLETED, FAILED, REFUNDED
     }
 }
-

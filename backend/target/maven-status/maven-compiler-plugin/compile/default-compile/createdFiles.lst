@@ -7,6 +7,7 @@ com\grocery\controller\OrderController.class
 com\grocery\entity\Order$OrderStatus.class
 com\grocery\repository\CategoryRepository.class
 com\grocery\controller\DeliverySlotController.class
+com\grocery\entity\DeliveryGuy.class
 com\grocery\entity\Category.class
 com\grocery\entity\Order$PaymentStatus.class
 com\grocery\entity\User$Role.class
@@ -27,13 +28,16 @@ com\grocery\config\DataInitializer.class
 com\grocery\GroceryStoreApplication.class
 com\grocery\service\DeliverySlotService.class
 com\grocery\controller\AuthController.class
+com\grocery\repository\DeliveryGuyRepository.class
 com\grocery\security\JwtAuthenticationFilter.class
 com\grocery\entity\OrderItem.class
 com\grocery\dto\DeliverySlotResponse.class
 com\grocery\controller\CategoryController.class
+com\grocery\dto\DeliveryGuyResponse.class
 com\grocery\entity\DeliverySlot.class
 com\grocery\entity\User.class
 com\grocery\dto\OrderResponse.class
 com\grocery\service\AuthService.class
 com\grocery\service\ProductService.class
 com\grocery\entity\Order$PaymentMethod.class
+com\grocery\config\JpaAuditingConfig.class

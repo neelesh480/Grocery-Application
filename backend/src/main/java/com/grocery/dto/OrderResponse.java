@@ -22,7 +22,7 @@ public class OrderResponse {
     private String deliveryAddress;
     private String phoneNumber;
     private DeliverySlotResponse deliverySlot;
+    private DeliveryGuyResponse deliveryGuy;
     private List<OrderItemResponse> items;
     private LocalDateTime createdAt;
 }
-

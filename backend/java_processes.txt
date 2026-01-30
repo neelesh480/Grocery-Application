@@ -1,0 +1,14 @@
+﻿
+   Id ProcessName Path                                                                              
+   -- ----------- ----                                                                              
+15200 java        C:\Program Files\Java\jdk-17\bin\java.exe                                         
+15740 java        C:\Program Files\Java\jdk-17\bin\java.exe                                         
+18448 java        C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2021.2\jbr\bin\java.exe
+
+
+
+LocalAddress LocalPort  State OwningProcess
+------------ ---------  ----- -------------
+::                8080 Listen         15200
+
+

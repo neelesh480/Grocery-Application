@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  overflow-x: hidden; /* Prevent horizontal scrollbar from parallax shapes */
+}
+
+/* Interactive Mouse Gradient Spotlight */
+.mouse-gradient-spotlight {
+  position: fixed;
+  pointer-events: none; /* Allows clicks to pass through */
+  width: 600px; /* Size of the spotlight */
+  height: 600px; /* Size of the spotlight */
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(147, 197, 253, 0.3) 0%, rgba(147, 197, 253, 0) 70%); /* Light blue gradient */
+  transform: translate(-50%, -50%); /* Center the spotlight on the cursor */
+  transition: background 0.5s ease-out; /* Smooth transition for background changes */
+  z-index: -1; /* Place it behind all content */
+  filter: blur(80px); /* Soft blur effect */
+}
