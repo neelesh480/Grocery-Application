@@ -16,6 +16,8 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "products")
@@ -35,6 +37,9 @@ public class Product {
     
     @Column(length = 1000)
     private String description;
+
+    @Column(name = "long_description", length = 4000)
+    private String longDescription;
     
     @NotNull(message = "Price is required")
     @DecimalMin(value = "0.01", message = "Price must be greater than 0")
@@ -64,11 +69,16 @@ public class Product {
     @Column(name = "discount_percentage")
     private Double discountPercentage = 0.0;
     
-    @Column(name = "reviews")
-    private Double reviews = 4.0;
+    @Column(name = "average_rating") // Renamed from 'reviews' for clarity
+    private Double averageRating = 4.0; 
     
     @Column(name = "review_count")
-    private Integer reviewCount = 0;
+    private Integer reviewCount = 0; 
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Review> reviews = new ArrayList<>();
     
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)

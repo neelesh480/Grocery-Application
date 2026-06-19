@@ -16,7 +16,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter; // Correct import for the filter
+// import org.springframework.security.authentication.UsernamePasswordAuthenticationToken; // REMOVED: This import was causing conflict
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -64,15 +65,21 @@ public class SecurityConfig {
                                 new AntPathRequestMatcher("/h2-console/**"),
                                 new AntPathRequestMatcher("/api/products/**"),
                                 new AntPathRequestMatcher("/api/categories/**"),
-                                new AntPathRequestMatcher("/api/delivery-slots/**") // Allow public access
+                                new AntPathRequestMatcher("/api/delivery-slots/**"),
+                                new AntPathRequestMatcher("/ws/**")
                         ).permitAll()
                         .requestMatchers(
-                                new AntPathRequestMatcher("/api/orders/**")
+                                new AntPathRequestMatcher("/api/orders/**"),
+                                new AntPathRequestMatcher("/api/reviews/**"),
+                                new AntPathRequestMatcher("/api/user/profile/**")
                         ).authenticated()
+                        .requestMatchers(
+                                new AntPathRequestMatcher("/api/admin/**") // Protect admin endpoints
+                        ).hasRole("ADMIN") // Only ADMIN role can access
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class); // Corrected class
         
         // For H2 Console
         http.headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()));

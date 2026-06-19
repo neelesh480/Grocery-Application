@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -13,6 +14,7 @@ public class ProductResponse {
     private Long id;
     private String name;
     private String description;
+    private String longDescription;
     private BigDecimal price;
     private Integer stockQuantity;
     private String unit;
@@ -21,7 +23,7 @@ public class ProductResponse {
     private Long categoryId;
     private Boolean isAvailable;
     private Double discountPercentage;
-    private Double reviews;
+    private Double averageRating; // Renamed for clarity and consistency with entity
     private Integer reviewCount;
+    private List<ReviewResponse> productReviews;
 }
-

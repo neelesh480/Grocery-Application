@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Java and Maven build files
+backend/target/
+target/
+*.class
+*.jar
+*.war
+*.ear

@@ -6,8 +6,13 @@ export function CartProvider({ children }){
   const [items, setItems] = useState(()=>{
     try{ const raw = localStorage.getItem('cart'); return raw ? JSON.parse(raw) : [] }catch(e){ return [] }
   })
+  const [cartAnimationTrigger, setCartAnimationTrigger] = useState(0) // New state for animation trigger
 
   useEffect(()=>{ try{ localStorage.setItem('cart', JSON.stringify(items)) }catch(e){} }, [items])
+
+  const triggerCartAnimation = () => {
+    setCartAnimationTrigger(prev => prev + 1) // Increment to trigger animation
+  }
 
   function add(item){
     // item should include id, name, price, currency (optional)
@@ -21,6 +26,7 @@ export function CartProvider({ children }){
       }
       return [...prev, { ...item, quantity: item.quantity || 1 }]
     })
+    triggerCartAnimation() // Trigger animation on add
   }
   function updateQuantity(index, quantity){
     setItems(prev => prev.map((it,i)=> i===index ? { ...it, quantity } : it))
@@ -29,7 +35,7 @@ export function CartProvider({ children }){
   function clear(){ setItems([]) }
 
   return (
-    <CartContext.Provider value={{ items, add, updateQuantity, remove, clear }}>
+    <CartContext.Provider value={{ items, add, updateQuantity, remove, clear, cartAnimationTrigger }}>
       {children}
     </CartContext.Provider>
   )

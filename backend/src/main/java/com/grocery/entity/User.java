@@ -60,7 +60,12 @@ public class User {
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<Order> orders = new ArrayList<>();
-    
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<WishlistItem> wishlistItems = new ArrayList<>();
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useLocation, Outlet } from 'react-router-dom'
 import NavBar from './NavBar'
+import ChatWidget from './ChatWidget' // Import ChatWidget
 
 const colors = [
   'rgba(147, 197, 253, 0.3)', // Light Blue
@@ -15,7 +16,10 @@ export default function Layout() {
   const [position, setPosition] = useState({ x: -1000, y: -1000 })
   const [colorIndex, setColorIndex] = useState(0)
 
+  console.log("Layout component rendering..."); // Added log
+
   useEffect(() => {
+    console.log("Layout component mounted."); // Added log
     const handleMouseMove = (e) => {
       setPosition({ x: e.clientX, y: e.clientY })
     }
@@ -47,6 +51,7 @@ export default function Layout() {
       <main className={isHomePage ? '' : 'p-6'}>
         <Outlet />
       </main>
+      <ChatWidget /> {/* Add ChatWidget here */}
     </div>
   )
 }

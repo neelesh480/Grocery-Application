@@ -51,10 +51,13 @@ public class AuthService {
         
         return new AuthResponse(
                 token,
+                "Bearer", // Explicitly add type
                 savedUser.getId(),
                 savedUser.getName(),
                 savedUser.getEmail(),
-                savedUser.getRole().name()
+                savedUser.getRole().name(),
+                savedUser.getPhoneNumber(),
+                savedUser.getAddress()
         );
     }
     
@@ -74,11 +77,13 @@ public class AuthService {
         
         return new AuthResponse(
                 token,
+                "Bearer", // Explicitly add type
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRole().name()
+                user.getRole().name(),
+                user.getPhoneNumber(),
+                user.getAddress()
         );
     }
 }
-

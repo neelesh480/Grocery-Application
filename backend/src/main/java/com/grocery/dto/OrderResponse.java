@@ -21,6 +21,8 @@ public class OrderResponse {
     private Order.PaymentMethod paymentMethod;
     private String deliveryAddress;
     private String phoneNumber;
+    private String guestName;  // Added for guest orders
+    private String guestEmail; // Added for guest orders
     private DeliverySlotResponse deliverySlot;
     private DeliveryGuyResponse deliveryGuy;
     private List<OrderItemResponse> items;

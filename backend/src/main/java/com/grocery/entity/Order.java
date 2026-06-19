@@ -32,7 +32,7 @@ public class Order {
     private String orderNumber;
     
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "user_id") // Removed nullable = false
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private User user;
@@ -62,11 +62,17 @@ public class Order {
     @EqualsAndHashCode.Exclude
     private DeliveryGuy deliveryGuy;
     
-    @Column(name = "delivery_address", nullable = false)
+    @Column(name = "delivery_address") // Removed nullable = false, will be handled by service logic
     private String deliveryAddress;
     
-    @Column(name = "phone_number")
+    @Column(name = "phone_number") // Removed nullable = false, will be handled by service logic
     private String phoneNumber;
+
+    @Column(name = "guest_email") // New field for guest orders
+    private String guestEmail;
+
+    @Column(name = "guest_name") // New field for guest orders
+    private String guestName;
     
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_method")

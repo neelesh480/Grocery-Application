@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  define: {
+    global: 'window', // Define 'global' as 'window' for browser compatibility
+  },
   optimizeDeps: {
     // ensure MUI and its utils/icons are pre-bundled by Vite
     include: [
@@ -12,9 +15,12 @@ export default defineConfig({
       '@mui/icons-material',
       // add specific problematic icon/utils if necessary
       '@mui/icons-material/SpatialAudioOffOutlined',
-      '@mui/i/icons-material/utils/createSvgIcon',
+      '@mui/icons-material/utils/createSvgIcon',
       'jspdf',
-      'jspdf-autotable'
+      'jspdf-autotable',
+      'core-js',
+      'sockjs-client', // Ensure sockjs-client is also pre-bundled
+      'stompjs'        // Ensure stompjs is also pre-bundled
     ],
     esbuildOptions: {
       target: 'es2020'
